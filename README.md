@@ -13,7 +13,7 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 打开 http://127.0.0.1:8765 。允许麦克风权限；关闭混响、自动增益、音高校正，使用耳机播放示范。可录制或上传 PCM WAV（16-bit，最多 30 秒），无需云端密钥。训练历史的分析摘要保存在当前浏览器，可清除；原始录音仅在页面内和分析请求中使用。
 
 ## v0.11 综合联调准备
-- `python -m tools.launch_studio`：本地后端启动及浏览器工作台；录音输入设备选择（浏览器权限与实机待验）。
+- `python -m tools.launch_studio`：本地后端启动及浏览器工作台；录音输入设备选择（浏览器权限与实机待验）。Tauri 2 开发壳见 [desktop](desktop/README.md)，未打包安装器。
 - /teacher.html：匿名训练摘要文件交换、教师手工审核及评语导出；非多用户在线平台。
 - `tools.run_training`：挂载 Drive 后下载、校验、解包、分组审计、基线/可选深度模型训练。
 - 可选本地预训练 Wav2Vec2 冻结编码器对照实验、Demucs 分离、faster-whisper 时间戳候选、FFmpeg 片段转换。

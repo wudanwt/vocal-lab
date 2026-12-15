@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Vocal Lab",
+  "version": "0.11.0",
+  "identifier": "org.vocallab.studio",
+  "build": {
+    "devUrl": "http://127.0.0.1:8765",
+    "frontendDist": "http://127.0.0.1:8765"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Vocal Lab · 声域",
+        "url": "http://127.0.0.1:8765",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 800,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "capabilities": []
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}

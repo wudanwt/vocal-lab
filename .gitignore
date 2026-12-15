@@ -19,3 +19,7 @@ model.json
 evaluation.json
 
 *.safetensors
+
+node_modules/
+desktop/src-tauri/target/
+local-coach-tools/

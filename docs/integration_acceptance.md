@@ -5,7 +5,7 @@
 pip install -r requirements-training.txt
 python -m tools.launch_studio
 ```
-Use browser microphone permission, select dry input, verify no clipping, keep hardware monitor/headphones separate. Verify recording, upload, reference playback, profile opt-in, task retest, curriculum links, song comparison, Web MIDI, camera start/stop, teacher packet exchange and export/delete. Local browser app, no native binary or monitoring driver. Tauri/native Mac/Windows packaging remains open. Never expose unauthenticated local service to LAN.
+Use browser microphone permission, select dry input, verify no clipping, keep hardware monitor/headphones separate. Verify recording, upload, reference playback, profile opt-in, task retest, curriculum links, song comparison, Web MIDI, camera start/stop, teacher packet exchange and export/delete. Local browser app, no native binary or monitoring driver. A Tauri 2 development shell is available in desktop/README.md; the Python service must run separately. Native compilation/installer and hardware verification remain open. Never expose unauthenticated local service to LAN.
 
 ## 2. Private training data
 Mount Google Drive in Colab or via local sync and use actual mounted path:
