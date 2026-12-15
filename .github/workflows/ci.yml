@@ -20,3 +20,14 @@ jobs:
           node-version: '22'
       - run: node --input-type=module --check < web/app.js && node --check web/recorder.js
       - run: node tests/test_live.mjs
+  deep-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-deep.txt
+      - run: python -m pytest -q tests/test_deep.py
+      - run: node --input-type=module --check < web/annotate.js

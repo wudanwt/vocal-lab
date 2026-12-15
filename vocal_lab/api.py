@@ -7,7 +7,7 @@ from .training import EXERCISES, BY_ID, feedback
 from .models import load_model
 from .courses import plan
 
-app = FastAPI(title="Vocal Lab", version="0.4.0")
+app = FastAPI(title="Vocal Lab", version="0.5.0")
 model = load_model()
 
 @app.get("/api/health")

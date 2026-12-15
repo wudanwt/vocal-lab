@@ -55,5 +55,8 @@ def load_model():
     path=os.environ.get("VOCALSENSE_MODEL")
     if not path or os.environ.get("VOCALSENSE_EXPERIMENTAL")!="1":return UnavailableVocalSense()
     p=Path(path)
+    if p.is_dir():
+        from .deep_inference import DeepVocalSense
+        return DeepVocalSense(p)
     if p.stat().st_size>1024*1024:raise ValueError("model JSON too large")
     return BaselineVocalSense(json.loads(p.read_text(encoding="utf-8")))

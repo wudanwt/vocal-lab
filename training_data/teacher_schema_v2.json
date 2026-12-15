@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "scope": "teacher perceived acoustic attributes, not correctness or physiology",
+  "axes": [
+    "perceived_breathiness",
+    "perceived_strain",
+    "register_transition_discontinuity",
+    "vowel_unclear",
+    "perceived_nasality"
+  ],
+  "levels": [
+    "not_observed",
+    "mild",
+    "marked",
+    "uncertain",
+    "not_applicable"
+  ],
+  "agreement": "at least two independent annotators, exact agreement per axis; disagreement masked",
+  "required": [
+    "sample_id",
+    "singer",
+    "path",
+    "sha256",
+    "split",
+    "consent_id",
+    "annotator_id",
+    "task",
+    "intended_technique",
+    "device",
+    "target_note",
+    "vowel",
+    "license",
+    "consent_training",
+    "ratings"
+  ],
+  "license": "private-consented-training",
+  "notes": "No silent conversion from v1 positive-quality axes. Teacher data remains private. Technique and coaching models are independent."
+}
