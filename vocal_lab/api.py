@@ -4,15 +4,15 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from .acoustics import analyze, MAX_BYTES
 from .training import EXERCISES, BY_ID, feedback
-from .models import UnavailableVocalSense
+from .models import load_model
 from .courses import plan
 
-app = FastAPI(title="Vocal Lab", version="0.3.0")
-model = UnavailableVocalSense()
+app = FastAPI(title="Vocal Lab", version="0.4.0")
+model = load_model()
 
 @app.get("/api/health")
 def health():
-    return {"status":"ok","vocal_sense":"unavailable"}
+    return {"status":"ok","vocal_sense":model.status}
 
 @app.get("/api/exercises")
 def exercises():
@@ -41,7 +41,7 @@ async def analyze_audio(request: Request, exercise_id: str = "sustain",
     except ValueError as e:
         raise HTTPException(422,str(e)) from e
     result["feedback"] = feedback(result, exercise)
-    result["vocal_sense"] = model.predict(bytes(data),exercise_id)
+    result["vocal_sense"] = await run_in_threadpool(model.predict, bytes(data), exercise_id)
     return result
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent/"web",html=True),name="studio")

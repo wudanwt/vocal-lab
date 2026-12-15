@@ -12,6 +12,12 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 ```
 打开 http://127.0.0.1:8765 。允许麦克风权限；关闭混响、自动增益、音高校正，使用耳机播放示范。可录制或上传 PCM WAV（16-bit，最多 30 秒），无需云端密钥。训练历史的分析摘要保存在当前浏览器，可清除；原始录音仅在页面内和分析请求中使用。
 
+## v0.4 VocalSense 基线训练框架
+- 版本化 48 维 DSP 特征、录音级技巧分类、训练集标准化、验证集温度缩放及弃权阈值、独立测试评估。
+- 安全 ZIP 解包、数据哈希/歌手泄漏检查、JSON 数值权重（不加载 pickle）。
+- 默认关闭模型推理；仅经用户设置 VOCALSENSE_EXPERIMENTAL=1 与 VOCALSENSE_MODEL 路径启用实验分类。
+- 尚未下载真实数据或训练真实模型；合成测试不代表识别准确率。见 [训练流程](docs/train_vocalsense.md)。
+
 ## v0.3 专业声学与数据准备
 - Praat HNR、CPP 实验估计及弃权（不是 CPPS）。
 - 舒适音区限制的音阶计划、音阶试听，暂不做逐音评分。
@@ -34,6 +40,7 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 
 ## 测试
 ```bash
+pip install -r requirements-training.txt
 python -m pytest -q
 node tests/test_live.mjs
 ```
