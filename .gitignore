@@ -9,3 +9,8 @@ __pycache__/
 *.onnx
 .env
 .DS_Store
+
+*.zip
+*.partial
+*.jsonl
+*.ckpt

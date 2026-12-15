@@ -5,8 +5,9 @@ from starlette.concurrency import run_in_threadpool
 from .acoustics import analyze, MAX_BYTES
 from .training import EXERCISES, BY_ID, feedback
 from .models import UnavailableVocalSense
+from .courses import plan
 
-app = FastAPI(title="Vocal Lab", version="0.2.0")
+app = FastAPI(title="Vocal Lab", version="0.3.0")
 model = UnavailableVocalSense()
 
 @app.get("/api/health")
@@ -16,6 +17,13 @@ def health():
 @app.get("/api/exercises")
 def exercises():
     return EXERCISES
+
+@app.get("/api/course-plan")
+def course_plan(exercise_id: str, low_midi: int, high_midi: int, root_midi: int, pattern: str="third"):
+    try:
+        return plan(exercise_id,low_midi,high_midi,root_midi,pattern)
+    except ValueError as e:
+        raise HTTPException(422,str(e)) from e
 
 @app.post("/api/analyze")
 async def analyze_audio(request: Request, exercise_id: str = "sustain",

@@ -5,6 +5,7 @@ import numpy as np
 from scipy.signal import correlate, find_peaks, resample_poly
 from math import gcd
 from .advanced import advanced
+from .voice_quality import quality
 
 MAX_BYTES = 12 * 1024 * 1024
 MAX_SECONDS = 30
@@ -87,4 +88,4 @@ def analyze(data: bytes, target_hz: float | None = None):
             "pitch_iqr_cents":round(float(np.percentile(spread,75)-np.percentile(spread,25)),1) if spread is not None else None,
             "target_hz":target_hz, "median_target_error_cents":round(float(np.median(cents)),1) if cents is not None else None,
             "within_50_cents_fraction":round(float(np.mean(np.abs(cents)<=50)),3) if cents is not None else None,
-            "warnings":warnings, "frames":points, "advanced":advanced(x,RATE,points,clipping)}
+            "warnings":warnings, "frames":points, "advanced":advanced(x,RATE,points,clipping), "voice_quality":quality(x,RATE,points,clipping)}
