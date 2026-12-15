@@ -7,8 +7,9 @@ from .training import EXERCISES, BY_ID, feedback
 from .models import load_model
 from .courses import plan
 from .coach import Evidence, LessonRequest, decision, lesson
+from .agent_bridge import ExplainRequest, explain
 
-app = FastAPI(title="Vocal Lab", version="0.9.0")
+app = FastAPI(title="Vocal Lab", version="0.10.0")
 model = load_model()
 
 @app.get("/api/health")
@@ -33,6 +34,13 @@ def coach_decision(evidence: Evidence):
 @app.post("/api/coach/lesson")
 def coach_lesson(request: LessonRequest):
     return lesson(request)
+
+@app.post("/api/coach/explain")
+def coach_explain(request: ExplainRequest):
+    try:
+        return explain(request)
+    except ValueError as e:
+        raise HTTPException(503,"本地智能体配置无效") from e
 
 @app.post("/api/analyze")
 async def analyze_audio(request: Request, exercise_id: str = "sustain",

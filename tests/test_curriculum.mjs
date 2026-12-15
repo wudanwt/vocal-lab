@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {newCurriculum,attach} from "../web/curriculum.mjs";
+import {mouthRatio} from "../web/vision.mjs";
+const c=newCurriculum("2026-01-01T00:00:00Z");
+const condition={exercise:"sustain",target:220,device:"dry"};
+const a={id:"a",condition,quality:true,discomfort:"none",date:"2026-01-02T00:00:00Z"},b={...a,id:"b",date:"2026-01-03T00:00:00Z"};
+assert.equal(c.lessons.length,12);
+assert.equal(attach(c,"w1-1",{sessions:[a,b]},["a","b"]).lessons[0].status,"recorded");
+assert.throws(()=>attach(c,"w1-1",{sessions:[a,{...b,discomfort:"pain"}]},["a","b"]));
+assert.throws(()=>attach(c,"w1-1",{sessions:[a,b]},["b","a"]));
+assert.equal(mouthRatio([{x:0,y:0},{x:100,y:0},{x:50,y:0},{x:50,y:25}]).ratio,.25);
+console.log("curriculum and vision tests passed");
