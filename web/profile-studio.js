@@ -1,7 +1,7 @@
 import {readProfile,writeProfile,condition,key,sessionFrom,addSession,baseline,recommend,createTask,completeTask} from "/profile.mjs";
 const $=id=>document.getElementById(id);
 let pending=null;
-export function clearPending(){pending=null;$("saveProfile").disabled=true;$("profileAction").replaceChildren();$("profileStatus").textContent="";}
+export function clearPending(){pending=null;$("conditionsMatch").checked=false;$("discomfort").value="unknown";$("saveProfile").disabled=true;$("profileAction").replaceChildren();$("profileStatus").textContent="";}
 export function initProfile(){
  const p=readProfile(localStorage);
  if(p.settings.enabled&&p.settings.comfortableConfirmed){$("lowMidi").value=p.settings.lowMidi;$("highMidi").value=p.settings.highMidi;$("rootMidi").value=p.settings.lowMidi;}
