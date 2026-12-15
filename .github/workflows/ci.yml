@@ -20,6 +20,8 @@ jobs:
           node-version: '22'
       - run: node --input-type=module --check < web/app.js && node --check web/recorder.js
       - run: node tests/test_live.mjs
+      - run: node tests/test_teacher.mjs && node --input-type=module --check < web/teacher-page.js
+      - run: python -m compileall -q vocal_lab tools
       - run: node tests/test_curriculum.mjs && node --input-type=module --check < web/anatomy-page.js && node --input-type=module --check < web/curriculum-page.js && node --input-type=module --check < web/agent-page.js
       - run: node tests/test_song.mjs && node --input-type=module --check < web/song-page.js && node --input-type=module --check < web/piano-page.js
       - run: node tests/test_coach_state.mjs && node --input-type=module --check < web/coach-page.js

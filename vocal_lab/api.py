@@ -9,7 +9,7 @@ from .courses import plan
 from .coach import Evidence, LessonRequest, decision, lesson
 from .agent_bridge import ExplainRequest, explain
 
-app = FastAPI(title="Vocal Lab", version="0.10.0")
+app = FastAPI(title="Vocal Lab", version="0.11.0")
 model = load_model()
 
 @app.get("/api/health")
