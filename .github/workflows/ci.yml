@@ -1,0 +1,49 @@
+name: Vocal Lab CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-training.txt
+      - run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --input-type=module --check < web/app.js && node --check web/recorder.js
+      - run: node tests/test_live.mjs
+      - run: node tests/test_teacher.mjs && node --input-type=module --check < web/teacher-page.js
+      - run: python -m compileall -q vocal_lab tools
+      - run: node tests/test_curriculum.mjs && node --input-type=module --check < web/anatomy-page.js && node --input-type=module --check < web/curriculum-page.js && node --input-type=module --check < web/agent-page.js
+      - run: node tests/test_song.mjs && node --input-type=module --check < web/song-page.js && node --input-type=module --check < web/piano-page.js
+      - run: node tests/test_coach_state.mjs && node --input-type=module --check < web/coach-page.js
+      - run: node tests/test_profile.mjs && node --input-type=module --check < web/profile-page.js && node --input-type=module --check < web/profile-studio.js
+  deep-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-deep.txt
+      - run: python -m pytest -q tests/test_deep.py
+      - run: node --input-type=module --check < web/annotate.js
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_smoke.py

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "source_technique": {
+    "type": "single_label",
+    "scope": "professional singer performed technique",
+    "not_equivalent_to": [
+      "register",
+      "correctness",
+      "physiology"
+    ]
+  },
+  "teacher_annotation": {
+    "type": "multi_label",
+    "required": [
+      "sample_id",
+      "consent_id",
+      "task",
+      "intended_technique",
+      "annotator_id",
+      "uncertainty"
+    ],
+    "axes": [
+      "perceived_breathiness",
+      "perceived_strain",
+      "register_transition_continuity",
+      "vowel_clarity",
+      "perceived_nasality"
+    ],
+    "values": [
+      "not_observed",
+      "mild",
+      "marked",
+      "uncertain",
+      "not_applicable"
+    ],
+    "requires_independent_annotators": 2,
+    "paired_fields": [
+      "before_id",
+      "after_id",
+      "device",
+      "target_note",
+      "vowel",
+      "exercise"
+    ],
+    "status": "proposed_unvalidated"
+  }
+}

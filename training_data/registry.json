@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "vocalset11",
+      "source": "https://zenodo.org/records/1442513",
+      "doi": "10.5281/zenodo.1442513",
+      "license": "CC-BY-4.0",
+      "usage": "commercial_candidate",
+      "attribution": "Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo, VocalSet",
+      "archive": "VocalSet11.zip",
+      "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip?download=1",
+      "md5": "0c09396242f946e7111ad7d8fc649b81",
+      "folder": "01_Raw_Datasets/Commercial_Candidates",
+      "status": "pending_download"
+    },
+    {
+      "id": "gtsinger",
+      "source": "https://huggingface.co/datasets/GTSinger/GTSinger",
+      "license": "CC-BY-NC-SA-4.0",
+      "usage": "research_only",
+      "folder": "01_Raw_Datasets/Research_Only",
+      "status": "blocked_pending_scope_review"
+    }
+  ]
+}

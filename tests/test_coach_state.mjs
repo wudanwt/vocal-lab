@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {startPlan,advance,stopPlan} from "../web/coach-state.mjs";
+let s=startPlan({status:"ready",steps:[{kind:"listen"},{kind:"rest",seconds:20},{kind:"record"}]},0);
+s=advance(s,"none",1000);assert.equal(s.index,1);
+assert.throws(()=>advance(s,"none",2000));
+s=advance(s,"none",21000);assert.equal(s.index,2);
+assert.equal(advance(s,"none",22000).status,"completed");
+assert.equal(advance(s,"pain",22000).status,"stopped");
+assert.equal(stopPlan(s).status,"stopped");
+assert.throws(()=>startPlan({status:"blocked",steps:[]}));
+console.log("coach state tests passed");
