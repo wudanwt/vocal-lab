@@ -21,4 +21,8 @@ def feedback(result, exercise):
         if result["pitch_iqr_cents"]>50:
             return {"status":"practice","message":"本次长音音高分布较宽。若目标是直声长音，可缩短练习时间，轻声复唱。","next":exercise["cue"]}
         return {"status":"observe","message":"本次有效片段的中位音高接近目标。可同条件复测，观察稳定性变化。","next":exercise["cue"]}
+    events = result.get("advanced", {}).get("events", [])
+    if exercise["id"] in ("mix","glide") and events:
+        first = events[0]["t"]
+        return {"status":"practice","message":f"{first:.2f} 秒附近检测到音高突变或周期性间断。先回听该位置；若不是有意换音，可减慢滑音速度并缩小音域复测。","next":exercise["cue"]}
     return {"status":"observe","message":"查看音高曲线与录音回放；当前仅测量声学表现，不判定声区或腔体状态。","next":exercise["cue"]}

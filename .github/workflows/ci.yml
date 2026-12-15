@@ -19,3 +19,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --input-type=module --check < web/app.js && node --check web/recorder.js
+      - run: node tests/test_live.mjs

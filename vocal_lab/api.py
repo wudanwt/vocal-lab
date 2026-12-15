@@ -6,7 +6,7 @@ from .acoustics import analyze, MAX_BYTES
 from .training import EXERCISES, BY_ID, feedback
 from .models import UnavailableVocalSense
 
-app = FastAPI(title="Vocal Lab", version="0.1.0")
+app = FastAPI(title="Vocal Lab", version="0.2.0")
 model = UnavailableVocalSense()
 
 @app.get("/api/health")
