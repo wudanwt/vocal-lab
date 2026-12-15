@@ -12,6 +12,13 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 ```
 打开 http://127.0.0.1:8765 。允许麦克风权限；关闭混响、自动增益、音高校正，使用耳机播放示范。可录制或上传 PCM WAV（16-bit，最多 30 秒），无需云端密钥。训练历史的分析摘要保存在当前浏览器，可清除；原始录音仅在页面内和分析请求中使用。
 
+## v0.6 VocalProfile 与基础纠正闭环
+- 本地单人画像：主动保存声学摘要，确认舒适音域、设备/增益、元音及力度条件。
+- 同条件最近 20 个有效舒适样本的稳健基线（至少 3 次）；已观测音高范围不是完整或安全音域。
+- 根据长音音准/稳定度生成低风险纠正任务、同条件复测及量化变化；不适优先停止，质量不足弃权，不自动提高音域。
+- 画像可导出和清除，不保存原始音频。旧版工作室历史独立管理。浏览器单档案，尚无多用户、加密、跨设备同步。
+- 访问 /profile.html；详见 [个人训练闭环](docs/profile_training.md)。
+
 ## v0.5 VocalSense 深度模型与教师标注
 - 64 维 log-mel 时间序列 + 48 维 DSP 特征、轻量 Transformer、独立技巧与五轴教师感知属性模式。
 - 掩码损失处理不确定与缺失标签，严格教师一致性、同意记录、歌手隔离；验证校准和独立测试。
@@ -49,6 +56,7 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 pip install -r requirements-training.txt
 python -m pytest -q
 node tests/test_live.mjs
+node tests/test_profile.mjs
 ```
 
 见 [设计](docs/architecture.md) 和 [TODO](TODO.md)。本仓库公开，请勿提交个人录音、账号密钥或未经授权的数据。

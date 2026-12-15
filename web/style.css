@@ -1,2 +1,4 @@
 undefined
 select{font:inherit;color:inherit;background:#243244;border:1px solid #405068;border-radius:8px;padding:9px}
+
+.profile-page{max-width:1000px;margin:24px auto;padding:0 16px}.profile-page input:not([type=checkbox]){max-width:200px}a{color:#75e4d1}#profileAction{display:grid;gap:8px}
