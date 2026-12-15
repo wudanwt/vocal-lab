@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VOCAL LAB · 声域</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><strong>VOCAL LAB</strong><span>声域 / AI 声乐实验室</span><small>本地声学分析 · 0.1</small></header><main>
+<aside><h2>专项训练</h2><nav id="exercises"></nav><p class="muted">录音只反映声学表现；声区和共鸣识别模型尚未验证。</p></aside>
+<section><h1 id="title">稳定长音</h1><p id="cue"></p><div class="panel controls"><label>目标频率 (Hz) <input id="target" type="number" min="65" max="1100" value="220"></label><button id="tone">听参考音</button><button id="record">开始录音</button><button id="stop" disabled>结束</button><label class="upload">上传 WAV<input type="file" id="file" accept=".wav,audio/wav"></label></div>
+<p id="status" role="status">请使用耳机，关闭混响和自动修音；每次录音最长 30 秒。</p><audio id="playback" controls></audio>
+<div class="panel"><h2>音高时间轴 <small>Hz</small></h2><canvas id="plot" width="900" height="300" aria-label="音高时间轴"></canvas><h2>相对振幅时间轴 <small>dBFS</small></h2><canvas id="level" width="900" height="150" aria-label="相对振幅"></canvas></div><div id="metrics" class="metrics"></div></section>
+<aside class="right"><h2>训练反馈</h2><div class="panel" id="feedback">完成录音后查看反馈。</div><div class="panel"><h3>VocalSense</h3><p class="muted" id="model">未部署验证模型，不输出伪造分类。</p></div><h2>同条件复测</h2><div id="history"></div><button id="clear">清除本地历史</button><p class="muted">出现疼痛、明显疲劳或持续嘶哑时停止练习，必要时咨询专业人员。</p></aside></main><script type="module" src="/app.js"></script></body></html>

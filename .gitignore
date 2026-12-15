@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.wav
+*.flac
+*.mp3
+*.pt
+*.onnx
+.env
+.DS_Store
