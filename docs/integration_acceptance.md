@@ -1,5 +1,7 @@
 # Integration and acceptance checklist
 
+See [中文本地 Agent 联调交接手册](LOCAL_AGENT_HANDOFF.md) for prioritized tasks, evidence requirements, and actual verification status. CI #24 on 56de49e passed; native compilation and real hardware/model/runtime verification remain open.
+
 ## 1. Local studio
 ```bash
 pip install -r requirements-training.txt

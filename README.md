@@ -1,6 +1,10 @@
 # Vocal Lab · 声域
 
-AI 声乐训练实验室：测量 → 解释 → 针对性训练 → 复测。首版为本地浏览器工作室，后续封装 Tauri 桌面端。
+AI 声乐训练实验室：测量 → 解释 → 针对性训练 → 复测。当前 V0.11 为本地综合联调基线：浏览器工作室已通过自动化测试，Tauri 2 开发壳已提交但尚未完成原生编译及打包。
+
+**本地 Agent 接手入口**：[AGENTS.md](AGENTS.md) · [中文联调交接手册](docs/LOCAL_AGENT_HANDOFF.md) · [TODO](TODO.md)。
+
+代码基线 `56de49e` 的 [CI #24](https://github.com/wudanwt/vocal-lab/actions/runs/49491484381) 四项任务全部通过（Python 3.11/3.12、deep-smoke、Chromium browser-smoke）。真实数据、模型精度、硬件和二狗运行时仍待验证。
 
 ## 快速启动
 需要 Python 3.11 或 3.12。
@@ -8,7 +12,7 @@ AI 声乐训练实验室：测量 → 解释 → 针对性训练 → 复测。�
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
+python -m tools.launch_studio
 ```
 打开 http://127.0.0.1:8765 。允许麦克风权限；关闭混响、自动增益、音高校正，使用耳机播放示范。可录制或上传 PCM WAV（16-bit，最多 30 秒），无需云端密钥。训练历史的分析摘要保存在当前浏览器，可清除；原始录音仅在页面内和分析请求中使用。
 
@@ -58,7 +62,7 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 
 ## v0.3 专业声学与数据准备
 - Praat HNR、CPP 实验估计及弃权（不是 CPPS）。
-- 舒适音区限制的音阶计划、音阶试听，暂不做逐音评分。
+- 舒适音区限制的音阶计划、音阶试听（v0.9 已补充固定时窗逐音测量）。
 - VocalSet 固定版本下载、MD5 校验、数据授权登记、歌手隔离 manifest 工具。参见 [数据流程](docs/data_pipeline.md)。
 - 大型数据和真实录音存私有 Drive；本提交没有下载数据或训练模型。
 
@@ -73,7 +77,7 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 - 音高曲线、目标长音偏差（cent）、音高稳定度、相对振幅、发声时长、削波质量提示。
 - 胸声、头声、混声、哼鸣、气息、换声和元音训练：课程引导已提供；**尚不具备经过验证的声区或共鸣分类**。
 - 个性化舒适目标音高、钢琴式合成参考音、录音回放、同训练条件复测和本地历史。
-- VocalSense 接口预留；未部署权重时明确返回 unavailable，不生成伪造概率。
+- VocalSense 基线及深度模型训练/推理框架已实现；未部署真实权重时明确返回 unavailable，不生成伪造概率。
 - 不做医疗诊断，不根据录音声学指标判断声带结构或肌肉动作。
 
 ## 测试
@@ -83,6 +87,15 @@ python -m pytest -q
 node tests/test_live.mjs
 node tests/test_profile.mjs
 node tests/test_coach_state.mjs
+node tests/test_song.mjs
+node tests/test_curriculum.mjs
+node tests/test_teacher.mjs
+# Optional deep-model and browser integration checks:
+pip install -r requirements-deep.txt
+python -m pytest -q tests/test_deep.py
+pip install playwright
+python -m playwright install chromium
+python tests/browser_smoke.py
 ```
 
 见 [设计](docs/architecture.md) 和 [TODO](TODO.md)。本仓库公开，请勿提交个人录音、账号密钥或未经授权的数据。
