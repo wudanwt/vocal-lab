@@ -12,6 +12,12 @@ python -m uvicorn vocal_lab.api:app --host 127.0.0.1 --port 8765
 ```
 打开 http://127.0.0.1:8765 。允许麦克风权限；关闭混响、自动增益、音高校正，使用耳机播放示范。可录制或上传 PCM WAV（16-bit，最多 30 秒），无需云端密钥。训练历史的分析摘要保存在当前浏览器，可清除；原始录音仅在页面内和分析请求中使用。
 
+## v0.7 VocalCoach 与课程计划
+- 本地规则教练：用户主动提交最近保存记录的最小声学摘要，返回证据编号和受限建议。
+- 短时六步骤课程，舒适音区约束、参考音试听、休息门控和手动完成/停止。
+- /coach.html；只读、无持久化的 HTTP 工具，独立 Agent Runtime 对接描述导出及 VocalCoach Skill。
+- 未接通真实智能体服务或 LLM，课程页面不会自动核验录音完成。见 [教练集成](docs/coach_integration.md)。
+
 ## v0.6 VocalProfile 与基础纠正闭环
 - 本地单人画像：主动保存声学摘要，确认舒适音域、设备/增益、元音及力度条件。
 - 同条件最近 20 个有效舒适样本的稳健基线（至少 3 次）；已观测音高范围不是完整或安全音域。
@@ -57,6 +63,7 @@ pip install -r requirements-training.txt
 python -m pytest -q
 node tests/test_live.mjs
 node tests/test_profile.mjs
+node tests/test_coach_state.mjs
 ```
 
 见 [设计](docs/architecture.md) 和 [TODO](TODO.md)。本仓库公开，请勿提交个人录音、账号密钥或未经授权的数据。
