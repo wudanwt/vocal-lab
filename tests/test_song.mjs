@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {hz,name,parseSegments,parseLrc,measureNotes,comparePhrases,scale} from "../web/song.mjs";
+assert.equal(hz(69),440);assert.equal(name(60),"C4");
+const segments=parseSegments("0,1,第一句\n1,2,第二句",2);
+assert.equal(segments.length,2);assert.throws(()=>parseSegments("0,1,A\n.5,2,B",2));
+assert.equal(parseLrc("[00:00.00]A\n[00:01.00]B",2).length,2);
+assert.throws(()=>scale(60,"octave",48,65));
+const seq=scale(48,"third",48,60,1);assert.equal(seq.length,5);
+const fixture=(freq,seconds=2)=>({duration_s:seconds,clipping_fraction:0,frames:Array.from({length:seconds*50},(_,i)=>({t:(i+.5)/50,hz:freq,periodicity:.99}))});
+const r=fixture(220),u=fixture(220*2**(2/12));
+assert.equal(comparePhrases(r,u,segments,0,2)[0].medianAbsoluteError,0);
+assert.equal(comparePhrases(r,u,segments,0,0)[0].signedError,200);
+assert.equal(comparePhrases(r,{...u,clipping_fraction:.1},segments)[0].medianAbsoluteError,null);
+const notes=[{midi:57,hz:220,duration_s:1},{midi:57,hz:220,duration_s:1}];
+assert.equal(measureNotes(r,notes)[0].error,0);assert.equal(measureNotes(r,notes,1)[1].error,null);
+console.log("song and piano tests passed");

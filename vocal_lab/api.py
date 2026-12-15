@@ -8,7 +8,7 @@ from .models import load_model
 from .courses import plan
 from .coach import Evidence, LessonRequest, decision, lesson
 
-app = FastAPI(title="Vocal Lab", version="0.7.0")
+app = FastAPI(title="Vocal Lab", version="0.9.0")
 model = load_model()
 
 @app.get("/api/health")

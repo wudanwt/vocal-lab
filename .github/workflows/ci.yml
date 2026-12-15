@@ -20,6 +20,7 @@ jobs:
           node-version: '22'
       - run: node --input-type=module --check < web/app.js && node --check web/recorder.js
       - run: node tests/test_live.mjs
+      - run: node tests/test_song.mjs && node --input-type=module --check < web/song-page.js && node --input-type=module --check < web/piano-page.js
       - run: node tests/test_coach_state.mjs && node --input-type=module --check < web/coach-page.js
       - run: node tests/test_profile.mjs && node --input-type=module --check < web/profile-page.js && node --input-type=module --check < web/profile-studio.js
   deep-smoke:
